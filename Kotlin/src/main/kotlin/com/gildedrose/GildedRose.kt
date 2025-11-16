@@ -6,6 +6,7 @@ class GildedRose(val items: List<Item>) {
     companion object {
         private const val AGED_BRIE = "Aged Brie"
         private const val BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert"
+        private const val CONJURED_ITEM = "Conjured Item"
         private const val SULFURAS = "Sulfuras, Hand of Ragnaros"
     }
 
@@ -24,6 +25,15 @@ class GildedRose(val items: List<Item>) {
                     if (item.sellIn < 11) incrementQualityFor(item)
                     if (item.sellIn < 6) incrementQualityFor(item)
                     if (item.sellIn <= 0) item.quality = 0
+                }
+
+                CONJURED_ITEM -> {
+                    decreaseQualityFor(item)
+                    decreaseQualityFor(item)
+                    if (item.sellIn <= 0) {
+                        decreaseQualityFor(item)
+                        decreaseQualityFor(item)
+                    }
                 }
 
                 else -> {

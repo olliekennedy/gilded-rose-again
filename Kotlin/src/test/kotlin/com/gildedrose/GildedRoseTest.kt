@@ -182,6 +182,38 @@ internal class GildedRoseTest {
         assertEquals(-1, item.sellIn)
         assertEquals(0, item.quality)
     }
+
+    @Test
+    fun `conjured items degrade in quality at twice the rate`() {
+        val itemBefore = Item(
+            name = "Conjured Item",
+            sellIn = 10,
+            quality = 10
+        )
+        val app = GildedRose(listOf(itemBefore))
+
+        app.updateQuality()
+
+        val item = app.items[0]
+        assertEquals(9, item.sellIn)
+        assertEquals(8, item.quality)
+    }
+
+    @Test
+    fun `conjured items degrade in quality at quadruple the rate after sell by date`() {
+        val itemBefore = Item(
+            name = "Conjured Item",
+            sellIn = -10,
+            quality = 10
+        )
+        val app = GildedRose(listOf(itemBefore))
+
+        app.updateQuality()
+
+        val item = app.items[0]
+        assertEquals(-11, item.sellIn)
+        assertEquals(6, item.quality)
+    }
 }
 
 
