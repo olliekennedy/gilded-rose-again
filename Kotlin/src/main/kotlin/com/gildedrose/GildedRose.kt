@@ -14,7 +14,26 @@ class GildedRose(val items: List<Item>) {
             if (item.name == SULFURAS) continue
 
             when (item.name) {
-                AGED_BRIE, BACKSTAGE_PASSES -> {
+                AGED_BRIE -> {
+                    if (item.quality < 50) {
+                        item.quality = item.quality + 1
+
+                        if (item.name == BACKSTAGE_PASSES) {
+                            if (item.sellIn < 11) {
+                                if (item.quality < 50) {
+                                    item.quality = item.quality + 1
+                                }
+                            }
+
+                            if (item.sellIn < 6) {
+                                if (item.quality < 50) {
+                                    item.quality = item.quality + 1
+                                }
+                            }
+                        }
+                    }
+                }
+                BACKSTAGE_PASSES -> {
                     if (item.quality < 50) {
                         item.quality = item.quality + 1
 
