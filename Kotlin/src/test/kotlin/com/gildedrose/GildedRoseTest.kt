@@ -86,6 +86,22 @@ internal class GildedRoseTest {
     }
 
     @Test
+    fun `aged brie increases with quality at a faster rate past it's sell by date`() {
+        val itemBefore = Item(
+            name = "Aged Brie",
+            sellIn = -2,
+            quality = 10
+        )
+        val app = GildedRose(listOf(itemBefore))
+
+        app.updateQuality()
+
+        val item = app.items[0]
+        assertEquals(item.sellIn, -3)
+        assertEquals(item.quality, 12)
+    }
+
+    @Test
     fun `quality never surpasses 50 for non legendary items`() {
         val itemBefore = Item(
             name = "Aged Brie",
