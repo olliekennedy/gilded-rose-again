@@ -11,9 +11,9 @@ class GildedRose(val items: List<Item>) {
 
     fun updateQuality() {
         for (item in items) {
-            if (item.name == SULFURAS) continue
-
             when (item.name) {
+                SULFURAS -> continue
+
                 AGED_BRIE -> {
                     incrementQualityFor(item)
                     if (item.sellIn <= 0) incrementQualityFor(item)
