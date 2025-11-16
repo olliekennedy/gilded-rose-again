@@ -27,9 +27,7 @@ class GildedRose(val items: List<Item>) {
                 else -> decreaseQualityFor(item)
             }
 
-            item.sellIn = item.sellIn - 1
-
-            if (item.sellIn < 0) {
+            if (item.sellIn <= 0) {
                 if (item.name != AGED_BRIE) {
                     if (item.name != BACKSTAGE_PASSES) {
                         decreaseQualityFor(item)
@@ -40,6 +38,8 @@ class GildedRose(val items: List<Item>) {
                     incrementQualityFor(item)
                 }
             }
+
+            item.sellIn -= 1
         }
     }
 
