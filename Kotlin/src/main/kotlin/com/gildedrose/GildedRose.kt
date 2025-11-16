@@ -37,15 +37,11 @@ class GildedRose(val items: List<Item>) {
     }
 
     private fun decreaseQualityFor(item: Item) {
-        if (item.quality > 0) {
-            item.quality = item.quality - 1
-        }
+        if (item.quality > 0) item.quality -= 1
     }
 
     private fun incrementQualityFor(item: Item) {
-        if (item.quality < 50) {
-            item.quality = item.quality + 1
-        }
+        if (item.quality < 50) item.quality += 1
     }
 
 }
