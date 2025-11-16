@@ -33,8 +33,8 @@ internal class GildedRoseTest {
         app.updateQuality()
 
         val item = app.items[0]
-        assertEquals(item.quality, 9)
-        assertEquals(item.sellIn, 9)
+        assertEquals(9, item.quality)
+        assertEquals(9, item.sellIn)
     }
 
     @Test
@@ -49,8 +49,8 @@ internal class GildedRoseTest {
         app.updateQuality()
 
         val item = app.items[0]
-        assertEquals(item.sellIn, -3)
-        assertEquals(item.quality, 8)
+        assertEquals(-3, item.sellIn)
+        assertEquals(8, item.quality)
     }
 
     @Test
@@ -65,8 +65,8 @@ internal class GildedRoseTest {
         app.updateQuality()
 
         val item = app.items[0]
-        assertEquals(item.sellIn, 9)
-        assertEquals(item.quality, 0)
+        assertEquals(9, item.sellIn)
+        assertEquals(0, item.quality)
     }
 
     @Test
@@ -81,8 +81,8 @@ internal class GildedRoseTest {
         app.updateQuality()
 
         val item = app.items[0]
-        assertEquals(item.sellIn, 9)
-        assertEquals(item.quality, 11)
+        assertEquals(9, item.sellIn)
+        assertEquals(11, item.quality)
     }
 
     @Test
@@ -97,8 +97,8 @@ internal class GildedRoseTest {
         app.updateQuality()
 
         val item = app.items[0]
-        assertEquals(item.sellIn, -3)
-        assertEquals(item.quality, 12)
+        assertEquals(-3, item.sellIn)
+        assertEquals(12, item.quality)
     }
 
     @Test
@@ -113,8 +113,8 @@ internal class GildedRoseTest {
         app.updateQuality()
 
         val item = app.items[0]
-        assertEquals(item.sellIn, 9)
-        assertEquals(item.quality, 50)
+        assertEquals(9, item.sellIn)
+        assertEquals(50, item.quality)
     }
 
     @Test
@@ -129,8 +129,8 @@ internal class GildedRoseTest {
         app.updateQuality()
 
         val item = app.items[0]
-        assertEquals(item.sellIn, 14)
-        assertEquals(item.quality, 11)
+        assertEquals(14, item.sellIn)
+        assertEquals(11, item.quality)
     }
 
     @ParameterizedTest
@@ -146,8 +146,8 @@ internal class GildedRoseTest {
         app.updateQuality()
 
         val item = app.items[0]
-        assertEquals(item.sellIn, daysUntilConcert - 1)
-        assertEquals(item.quality, 12)
+        assertEquals(daysUntilConcert - 1, item.sellIn)
+        assertEquals(12, item.quality)
     }
 
     @ParameterizedTest
@@ -163,8 +163,8 @@ internal class GildedRoseTest {
         app.updateQuality()
 
         val item = app.items[0]
-        assertEquals(item.sellIn, daysUntilConcert - 1)
-        assertEquals(item.quality, 13)
+        assertEquals(daysUntilConcert - 1, item.sellIn)
+        assertEquals(13, item.quality)
     }
 
     @Test
@@ -179,8 +179,8 @@ internal class GildedRoseTest {
         app.updateQuality()
 
         val item = app.items[0]
-        assertEquals(item.sellIn, -1)
-        assertEquals(item.quality, 0)
+        assertEquals(-1, item.sellIn)
+        assertEquals(0, item.quality)
     }
 }
 
