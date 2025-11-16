@@ -32,7 +32,7 @@ class GildedRose(val items: List<Item>) {
                     if (item.name != BACKSTAGE_PASSES) {
                         decreaseQualityFor(item)
                     } else {
-                        item.quality = item.quality - item.quality
+                        item.quality = 0
                     }
                 } else {
                     incrementQualityFor(item)
